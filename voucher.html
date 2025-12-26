@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hotel Voucher</title>
+
+  <!-- PDF Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eee;
+    }
+
+    .voucher {
+      width: 800px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border: 2px solid #000;
+    }
+
+    .title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+
+    td {
+      border: 1px solid #000;
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    td:first-child {
+      width: 45%;
+    }
+
+    input {
+      width: 98%;
+      border: none;
+      border-bottom: 1px solid #aaa;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .value-text {
+      display: inline-block;
+      width: 98%;
+      font-size: 14px;
+    }
+
+    .center-text {
+      text-align: center;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .note {
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      color: red;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .download-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 30px;
+      font-size: 16px;
+      background: #0aa;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="voucher" class="voucher">
+
+  <div class="title">HOTEL VOUCHER</div>
+
+  <table>
+    <tr><td>Guest Name</td><td><input></td></tr>
+    <tr><td>No. of Nights</td><td><input></td></tr>
+    <tr><td>No. of Rooms + Extra Bed</td><td><input></td></tr>
+    <tr><td>Confirmation ID</td><td><input></td></tr>
+    <tr><td>No. of Adults & Kids</td><td><input></td></tr>
+    <tr><td>Hotel Name</td><td><input></td></tr>
+    <tr><td>Hotel Address</td><td><input></td></tr>
+    <tr><td>Hotel Contact No.</td><td><input></td></tr>
+    <tr><td>Room Type</td><td><input></td></tr>
+    <tr><td>Check-In</td><td><input type="date"></td></tr>
+    <tr><td>Check-Out</td><td><input type="date"></td></tr>
+    <tr><td>Meal Plan</td><td><input></td></tr>
+  </table>
+
+  <div class="center-text">CHECK IN AND CHECK OUT AS PER HOTEL POLICY</div>
+
+  <div class="note">
+    Photo ID mandatory at check-in. Early check-in or late check-out subject to availability.
+  </div>
+
+  <table>
+    <tr><td>Package Booked By</td><td><input></td></tr>
+    <tr><td>Mobile</td><td><input></td></tr>
+  </table>
+
+  <div class="footer">Wish you a Very Happy and Safe Journey</div>
+
+</div>
+
+<button class="download-btn" onclick="downloadPDF()">Download PDF</button>
+
+<script>
+function downloadPDF() {
+  const voucher = document.getElementById("voucher");
+  const inputs = voucher.querySelectorAll("input");
+
+  inputs.forEach(input => {
+    const span = document.createElement("span");
+    span.className = "value-text";
+    span.innerText = input.value || "";
+    input.replaceWith(span);
+  });
+
+  html2pdf()
+    .from(voucher)
+    .set({
+      margin: 10,
+      filename: 'Hotel_Voucher.pdf',
+      html2canvas: { scale: 2 },
+      jsPDF: { format: 'a4', orientation: 'portrait' }
+    })
+    .save()
+    .then(() => location.reload());
+}
+</script>
+
+</body>
+</html>
